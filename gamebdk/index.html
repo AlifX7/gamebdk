@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Badiadka Open World</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ffaa00">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+                "cannon-es": "https://unpkg.com/cannon-es@0.20.0/dist/cannon-es.js"
+            }
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/nipplejs/0.10.1/nipplejs.min.js"></script>
+</head>
+<body>
+    <div id="ui-layer">
+        <div id="loader">
+            <h1 class="game-title">BADIADKA</h1>
+            <p class="subtitle">Fetching map data...</p>
+            <div class="progress-bar">
+                <div id="progress"></div>
+            </div>
+        </div>
+        <div id="crosshair"></div>
+        <div id="instructions" style="display: none;">
+            <div class="panel">
+                <h2>Controls</h2>
+                <p><strong>W A S D / Left Stick</strong> - Move</p>
+                <p><strong>Mouse / Right Stick</strong> - Look Around</p>
+                <p><strong>Space</strong> - Jump (Auto-jumps on mobile)</p>
+                <p><strong>Shift</strong> - Sprint</p>
+                <button id="start-btn">Click to Start</button>
+            </div>
+        </div>
+        
+        <!-- Mobile Controls Overlay -->
+        <div id="mobile-controls" style="display: none;">
+            <div id="joystick-left"></div>
+            <div id="joystick-right"></div>
+        </div>
+    </div>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./service-worker.js');
+        }
+    </script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>

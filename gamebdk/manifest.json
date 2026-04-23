@@ -1,0 +1,17 @@
+{
+  "name": "Badiadka Game",
+  "short_name": "Badiadka",
+  "description": "Open world game exploring the village of Badiadka, Kerala.",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "background_color": "#000000",
+  "theme_color": "#ffaa00",
+  "orientation": "landscape",
+  "icons": [
+    {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Globe_icon_2022.svg/512px-Globe_icon_2022.svg.png",
+      "sizes": "192x192 512x512",
+      "type": "image/png"
+    }
+  ]
+}
